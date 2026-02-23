@@ -11,11 +11,11 @@ html
     <div class="container">
         <h1 class="glitch">Мой бложик</h1>
         
-        <!-- Поле для нового поста -->
         <div class="post-form">
-            <textarea id="postInput" placeholder="Чё думаешь? Напиши!"></textarea>
-            <button onclick="addPost()">Опубликовать</button>
-        </div>
+			<input type="text" id="nameInput" placeholder="Твой ник" maxlength="30">
+			<textarea id="postInput" placeholder="Чё думаешь? Напиши!" rows="3"></textarea>
+			<button onclick="addPost()">Опубликовать</button>
+		</div>
 
         <!-- Здесь будут появляться посты -->
         <div id="newsFeed" class="news-feed">

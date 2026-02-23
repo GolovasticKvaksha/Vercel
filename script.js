@@ -1,8 +1,11 @@
 javascript
 // Функция для добавления поста
 function addPost() {
-    // Берём текст из текстового поля
+    // Берём ник и текст
+    const nameInput = document.getElementById('nameInput');
     const postInput = document.getElementById('postInput');
+    
+    const authorName = nameInput.value.trim() || 'Аноним'; // Если ник пустой, пишем "Аноним"
     const postText = postInput.value.trim();
     
     // Проверяем, что пост не пустой
@@ -15,30 +18,27 @@ function addPost() {
     const postElement = document.createElement('div');
     postElement.className = 'post';
     
-    // Добавляем внутрь текст и дату
+    // Добавляем внутрь ник, текст и дату
     const currentDate = new Date();
     const dateString = currentDate.toLocaleString('ru-RU');
     
     postElement.innerHTML = `
-        <p>${postText}</p>
+        <div style="font-weight: bold; color: #00fff9; margin-bottom: 5px;">${authorName}</div>
+        <p style="margin: 0 0 10px 0;">${postText}</p>
         <div class="post-date">${dateString}</div>
     `;
     
-    // Добавляем пост в ленту новостей
+    // Добавляем пост в ленту
     const newsFeed = document.getElementById('newsFeed');
     newsFeed.insertBefore(postElement, newsFeed.firstChild);
     
-    // Очищаем поле ввода
+    // Очищаем поля
     postInput.value = '';
+    // nameInput оставляем заполненным, чтобы не вводить каждый раз
 }
 
-// Добавляем возможность публиковать посты по нажатию Enter
-document.getElementById('postInput').addEventListener('keypress', function(e) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault(); // Чтобы не было перевода строки
-        addPost();
-    }
-});
+// Убираем обработчик Enter (удаляем весь старый)
+// Теперь публикация только по кнопке
 
 // Приветственный пост при загрузке страницы
 window.onload = function() {
