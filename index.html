@@ -1,0 +1,29 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя первая соцсеть</title>
+    <!-- Здесь мы подключим CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="glitch">Мой бложик</h1>
+        
+        <!-- Поле для нового поста -->
+        <div class="post-form">
+            <textarea id="postInput" placeholder="Чё думаешь? Напиши!"></textarea>
+            <button onclick="addPost()">Опубликовать</button>
+        </div>
+
+        <!-- Здесь будут появляться посты -->
+        <div id="newsFeed" class="news-feed">
+            <!-- Сюда JS будет добавлять посты -->
+        </div>
+    </div>
+
+    <!-- Здесь будет наш мозг (JavaScript) -->
+    <script src="script.js"></script>
+</body>
+</html>
